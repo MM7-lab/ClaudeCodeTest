@@ -134,4 +134,4 @@
   node watch-cat/tools/sprites/render.mjs     # 要 Playwright；圖會寫入 shared/src/main/assets/pets；可以只寫某幾隻，例如 orange golden
   ```
 - GitHub Actions（`.github/workflows/watch-cat.yml`）會自動編譯，並上載 `WatchCat-x.y.z.apk` 同 `PhoneCat-x.y.z.apk`。
-- `keystore/sideload.jks` 係一條固定嘅簽名鎖匙（密碼 `watchcat`），只係用嚟令新版本可以直接覆蓋舊版本，**唔好用嚟簽其他嘢**。
+- 舊簽名鎖匙曾經公開，已經停用同移除，唔好再用。而家打包會用臨時 debug 鎖匙，裝新版之前要先移除舊版。

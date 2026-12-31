@@ -18,21 +18,13 @@ android {
         versionName = "1.1.0"
     }
 
-    // A fixed key kept in the repo, so each new version installs over the last one when sideloading.
-    signingConfigs {
-        create("sideload") {
-            storeFile = file("../keystore/sideload.jks")
-            storePassword = "watchcat"
-            keyAlias = "watchcat"
-            keyPassword = "watchcat"
-        }
-    }
+    // 簽署金鑰唔放喺 repo：而家用 Android 預設嘅 debug 金鑰（每次打包可能唔同）。
     buildTypes {
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("sideload")
+            signingConfig = signingConfigs.getByName("debug")
         }
-        debug { signingConfig = signingConfigs.getByName("sideload") }
+        debug { signingConfig = signingConfigs.getByName("debug") }
     }
 
     // code, pictures and the 3D pets shared with the phone app
