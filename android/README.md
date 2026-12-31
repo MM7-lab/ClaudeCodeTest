@@ -52,7 +52,7 @@ GitHub Actions（`.github/workflows/android.yml`）每次改 `android/` 或者 `
 
 ## 簽名 key
 
-`app/ledger-shared.keystore`（密碼 `mm7ledger`）放咗喺 repo，等每次 CI 編譯都用同一條 key，新版先可以直接覆蓋舊版。代價係：任何睇到呢個 repo 嘅人都可以用同一條 key 簽 App。所以**只係由上面嗰條官方 release 網址下載安裝**。想收緊嘅話，可以將 keystore 搬去 GitHub Secrets，再改 `app/build.gradle.kts` 嘅 `signingConfigs`。
+舊金鑰曾經公開，已經停用同移除，唔好再用。而家打包會用臨時 debug 金鑰，所以新版裝唔到落舊版上面，要先移除舊版（資料會清走）。要固定金鑰嘅話，請另外整一條新嘅，放入 GitHub Secrets。
 
 ## 調校通知解析
 

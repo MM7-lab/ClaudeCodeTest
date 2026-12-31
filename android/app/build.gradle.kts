@@ -23,23 +23,15 @@ android {
         versionName = "1.0.$run"
     }
 
-    // One shared key so every build installs over the previous one. See android/README.md.
-    signingConfigs {
-        create("shared") {
-            storeFile = file("ledger-shared.keystore")
-            storePassword = "mm7ledger"
-            keyAlias = "ledger"
-            keyPassword = "mm7ledger"
-        }
-    }
+    // 簽署金鑰唔放喺 repo：而家用 Android 預設嘅 debug 金鑰（每次打包可能唔同）。
 
     buildTypes {
         getByName("debug") {
-            signingConfig = signingConfigs.getByName("shared")
+            signingConfig = signingConfigs.getByName("debug")
         }
         getByName("release") {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("shared")
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 
